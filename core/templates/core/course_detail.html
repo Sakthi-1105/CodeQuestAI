@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ course.title }} - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="course-hero">
+  <div><a class="back-link" href="{% url 'courses' %}">← All courses</a><small>{{ course.level }} COURSE</small><h1>{{ course.title }}</h1><p>{{ course.description }}</p></div>
+  <div class="course-emblem" style="--accent:{{ course.accent }}">{{ course.icon }}</div>
+</section>
+<section class="lesson-layout">
+  <div class="lesson-list"><div class="lesson-list-heading"><div><small>{{ lessons|length }} LESSONS · {{ course.level }}</small><h2>Course content</h2></div><span>{{ completed_count }} / {{ lessons|length }} complete</span></div>{% for item in lessons %}
+    <a href="{% url 'lesson' item.id %}"><span class="lesson-number">{% if item.id in completed_ids %}✓{% else %}{{ forloop.counter }}{% endif %}</span><div><strong>{{ item.title }}</strong><small>{{ item.summary }}</small></div><span>{{ item.duration }}　›</span></a>
+  {% empty %}<div class="empty-state"><h2>Lessons are being prepared</h2><p>Please check back soon.</p></div>{% endfor %}</div>
+  <aside class="panel course-summary"><small>YOUR PROGRESS</small><div class="big-progress" style="--progress:{{ progress }}%"><span>{{ progress }}%</span></div><p>{{ completed_count }} of {{ lessons|length }} lessons complete. Finish each lesson and try the practice activities.</p><a class="button button-full" href="{% if lessons %}{% url 'lesson' lessons.0.id %}{% else %}{% url 'courses' %}{% endif %}">{% if completed_count %}Continue learning{% else %}Start learning{% endif %} →</a></aside>
+</section>
+{% endblock %}

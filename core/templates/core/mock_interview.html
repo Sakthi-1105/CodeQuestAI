@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block title %}AI Mock Interview - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="mock-layout">
+  <div class="interview-panel">
+    <div class="interviewer"><span class="ai-avatar">AI</span><div><small>CODEQUEST INTERVIEWER</small><strong>Technical round</strong></div><b>● Live</b></div>
+    <div class="chat-thread"><div class="chat-message interviewer-message"><span>AI</span><p>{{ questions.0.question }}</p></div></div>
+    <form class="answer-form" method="post">{% csrf_token %}<textarea name="answer" placeholder="Type your answer here..." required></textarea><button class="button" type="submit">Submit answer →</button></form>
+  </div>
+  <aside class="interview-report">
+    <small>INTERVIEW REPORT</small><h2>Your performance</h2>{% if evaluation %}<div class="score-ring" style="--score:{{ evaluation.score }}"><span>{{ evaluation.score }}%</span></div><article><b>Technical knowledge</b><strong>{{ evaluation.knowledge }}</strong></article><p>{{ evaluation.feedback }}</p>{% else %}<div class="score-ring neutral"><span>—</span></div><p>Submit your answer to receive AI feedback.</p>{% endif %}
+  </aside>
+</section>
+{% endblock %}

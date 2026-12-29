@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Log in - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <form class="auth-card" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="auth-logo">CQ</div>
+    <h1>Welcome back</h1><p>Continue your learning journey</p>
+    <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+    <label>Password<input type="password" name="password" placeholder="Enter your password" required></label>
+    <div class="form-row"><label class="check"><input type="checkbox"> Remember me</label><a href="{% url 'password_reset' %}">Forgot password?</a></div>
+    <button class="button button-full" type="submit">Log in</button>
+    <small class="auth-switch">New to CodeQuest? <a href="{% url 'register' %}">Create an account</a></small>
+  </form>
+</section>
+{% endblock %}

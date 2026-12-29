@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Create account - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="auth-page">
+  <form class="auth-card" method="post">
+    {% csrf_token %}
+    <div class="auth-logo">CQ</div>
+    <h1>Create your account</h1><p>Start learning and preparing today</p>
+    <label>Full name<input type="text" name="name" placeholder="Your name" required></label>
+    <label>Email address<input type="email" name="email" placeholder="you@example.com" required></label>
+    <label>Password<input type="password" name="password" minlength="8" placeholder="At least 8 characters" required></label>
+    <button class="button button-full" type="submit">Create account</button>
+    <small class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></small>
+  </form>
+</section>
+{% endblock %}

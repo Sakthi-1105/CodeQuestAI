@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %}Coding Challenges - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-section">
+  <div class="page-heading"><div><small>PRACTICE & IMPROVE</small><h1>Coding challenges</h1></div></div>
+  <p class="challenge-intro">Choose a language and practice any topic you are learning. There is one free-practice editor for each subject.</p>
+  <div class="level-tabs challenge-filters" aria-label="Filter challenges by language">
+    <button class="active" type="button" data-challenge-filter="all">All languages</button>
+    <button type="button" data-challenge-filter="python">Python</button>
+    <button type="button" data-challenge-filter="html">HTML</button>
+    <button type="button" data-challenge-filter="css">CSS</button>
+    <button type="button" data-challenge-filter="javascript">JavaScript</button>
+    <button type="button" data-challenge-filter="django">Django</button>
+    <button type="button" data-challenge-filter="mysql">MySQL</button>
+  </div>
+  <div class="challenge-grid">{% for challenge in challenges %}
+    <a class="challenge-card" data-challenge-language="{{ challenge.course.language|lower }}" href="{% url 'challenge_detail' challenge.id %}">
+      <div class="challenge-top"><span class="challenge-type">{{ challenge.course.icon }}</span><span class="difficulty {{ challenge.difficulty|lower }}">{{ challenge.difficulty }}</span></div>
+      <h2>{{ challenge.title }}</h2><p>{{ challenge.prompt|truncatewords:18 }}</p>
+      <div class="challenge-footer"><span>{{ challenge.course.language }}</span><b>Open editor →</b></div>
+    </a>
+  {% empty %}<p>No challenges available.</p>{% endfor %}</div>
+</section>
+{% endblock %}

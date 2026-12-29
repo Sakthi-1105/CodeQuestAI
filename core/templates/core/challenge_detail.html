@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ challenge.title }} - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="challenge-page">
+  <article class="challenge-description"><a class="back-link" href="{% url 'challenges' %}">← Challenges</a><span class="difficulty {{ challenge.difficulty|lower }}">{{ challenge.difficulty }}</span><h1>{{ challenge.title }}</h1><p>{{ challenge.prompt|linebreaks }}</p><div class="expected"><small>CODE CHECK</small><p>We check syntax and unfinished starter code for your language. Submitted code is not executed on the server.</p></div></article>
+  <form class="editor-panel" method="post">{% csrf_token %}<div class="editor-top"><span><i></i><i></i><i></i></span><b>{{ challenge.course.language }} editor</b><button type="submit">Check code ✓</button></div><textarea name="code" spellcheck="false" aria-label="Code editor">{{ code }}</textarea>{% if feedback %}<div class="ai-result {% if feedback.error %}error{% else %}info{% endif %}"><div><span>{% if feedback.error %}⚠{% else %}✓{% endif %}</span><strong>{{ feedback.status }}</strong></div>{% if feedback.error %}<pre>{{ feedback.error }}</pre>{% else %}<p>{{ feedback.message }}</p>{% endif %}</div>{% endif %}</form>
+</section>
+{% endblock %}

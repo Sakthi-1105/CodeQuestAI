@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% load lesson_tags %}
+{% block title %}{{ lesson.title }} - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="lesson-page">
+  <aside class="lesson-sidebar"><a class="back-link" href="{% url 'course_detail' course.slug %}">← {{ course.title }}</a><h3>Lessons</h3>{% for item in lessons %}<a class="{% if item.id == lesson.id %}active{% endif %}" href="{% url 'lesson' item.id %}"><span>{% if item.id in completed_ids %}✓{% else %}{{ forloop.counter }}{% endif %}</span>{{ item.title }}</a>{% endfor %}</aside>
+  <article class="lesson-content">
+    <small>{{ course.title }} · LESSON {{ lesson.order }} OF {{ lessons|length }}</small><h1>{{ lesson.title }}</h1><p class="lesson-summary">{{ lesson.summary }}</p>
+    <section class="theory-content"><h2>Lesson theory</h2><p class="lesson-keyword"><span>Key concept</span><strong class="lesson-highlight">{{ lesson.title }}</strong></p>{{ lesson.content|highlight_topic:lesson.title|linebreaks }}</section>
+    <section class="lesson-example"><h2>Example 1</h2><pre><code>{{ lesson.example }}</code></pre></section>
+    <section class="lesson-example"><h2>Example 2</h2><pre><code>{{ lesson.example_two }}</code></pre></section>
+    <section class="lesson-practice"><h2>Try it yourself</h2><p>{{ lesson.practice }}</p></section>
+    <div class="lesson-actions">
+      <form method="post">{% csrf_token %}<button class="button" name="complete" type="submit">{% if completed %}Retake 5-question quiz{% else %}Finish lesson & take quiz{% endif %}</button></form>
+      {% if previous_lesson %}<a class="button button-outline" href="{% url 'lesson' previous_lesson.id %}">← Previous</a>{% endif %}
+      {% if next_lesson %}<a class="button button-outline" href="{% url 'lesson' next_lesson.id %}">Next lesson →</a>{% else %}<a class="button button-outline" href="{% url 'course_detail' course.slug %}">Finish course →</a>{% endif %}
+    </div>
+  </article>
+</section>
+{% endblock %}

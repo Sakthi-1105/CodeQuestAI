@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% block title %}CodeQuest AI - Learn and Get Interview Ready{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span>✦</span> AI-powered learning platform</div>
+    <h1>Learn to code.<br><span>Build your future.</span></h1>
+    <p>Master in-demand programming skills with interactive lessons, real coding challenges, and AI-powered feedback.</p>
+    <div class="hero-actions">
+      <a class="button button-large" href="{% url 'register' %}">Start learning free <span>→</span></a>
+      <a class="button button-large button-outline" href="{% url 'courses' %}">Explore courses</a>
+    </div>
+    <div class="hero-proof">
+      <div class="avatars"><span>AR</span><span>SK</span><span>JM</span><span>+</span></div>
+      <div><strong>12,000+ learners</strong><small>building skills every day</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="glow"></div>
+    <div class="code-card">
+      <div class="code-card-top"><span class="dots"><i></i><i></i><i></i></span><b>challenge.py</b><span class="status-dot"></span></div>
+      <div class="code-lines">
+        <div><b>1</b><code><em>def</em> <strong>find_pattern</strong>(n):</code></div>
+        <div><b>2</b><code>&nbsp;&nbsp;<em>for</em> i <em>in range</em>(n):</code></div>
+        <div><b>3</b><code>&nbsp;&nbsp;&nbsp;&nbsp;<em>print</em>(<i>"*"</i> * (i + 1))</code></div>
+        <div><b>4</b><code></code></div>
+        <div><b>5</b><code>find_pattern(<mark>5</mark>)</code></div>
+      </div>
+      <div class="output">
+        <div><span>▶</span> Output</div>
+        <pre>*<br>**<br>***<br>****<br>*****</pre>
+      </div>
+    </div>
+    <div class="float-card float-score"><span class="float-icon">✓</span><div><small>AI Evaluation</small><strong>Excellent!</strong></div><b>92%</b></div>
+    <div class="float-card float-xp"><span>⚡</span><div><strong>+150 XP</strong><small>Challenge completed</small></div></div>
+  </div>
+</section>
+<section class="feature-strip">
+  <article><span class="feature-icon purple">▱</span><div><strong>Interactive Courses</strong><small>Learn at your own pace</small></div></article>
+  <article><span class="feature-icon blue">&lt;/&gt;</span><div><strong>Live Code Editor</strong><small>Practice in real time</small></div></article>
+  <article><span class="feature-icon yellow">✦</span><div><strong>AI Feedback</strong><small>Improve with every attempt</small></div></article>
+  <article><span class="feature-icon green">↗</span><div><strong>Interview Ready</strong><small>Build career confidence</small></div></article>
+</section>
+{% endblock %}

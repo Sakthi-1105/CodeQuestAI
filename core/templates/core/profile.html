@@ -1,0 +1,54 @@
+{% extends 'core/base.html' %}
+{% block title %}Settings - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-section settings-page">
+  <div class="page-heading">
+    <div><small>YOUR ACCOUNT</small><h1>Settings</h1><p>Manage your profile, learning preferences, and password.</p></div>
+  </div>
+  <div class="settings-grid">
+    <form class="panel settings-panel" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="theme">
+      <div class="settings-title"><span class="settings-icon">◐</span><div><h2>Appearance</h2><p>Choose a theme for every page on your account.</p></div></div>
+      <label class="setting-field">Page theme
+        <select name="theme">
+          <option value="light" {% if theme == 'light' %}selected{% endif %}>Light</option>
+          <option value="dark" {% if theme == 'dark' %}selected{% endif %}>Dark</option>
+        </select>
+      </label>
+      <button class="button" type="submit">Save appearance</button>
+    </form>
+    <form class="panel settings-panel" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="profile">
+      <div class="settings-title"><span class="settings-icon">👤</span><div><h2>Profile & learning</h2><p>Update how your account appears.</p></div></div>
+      <label class="setting-field">Full name<input type="text" name="name" value="{{ user.first_name }}" required></label>
+      <label class="setting-field">Email address<input type="email" name="email" value="{{ user.email }}" required></label>
+      <label class="setting-field">Current learning level
+        <select name="learning_level">
+          <option value="Beginner" {% if user.profile.learning_level == 'Beginner' %}selected{% endif %}>Beginner</option>
+          <option value="Intermediate" {% if user.profile.learning_level == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+          <option value="Advanced" {% if user.profile.learning_level == 'Advanced' %}selected{% endif %}>Advanced</option>
+        </select>
+      </label>
+      <button class="button" type="submit">Save profile</button>
+    </form>
+    <form class="panel settings-panel security-panel" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="password">
+      <div class="settings-title"><span class="settings-icon security">🔒</span><div><h2>Password & security</h2><p>Choose a strong, unique password.</p></div></div>
+      {% for error in password_form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <div class="password-fields">
+        {% for field in password_form %}
+          <label class="setting-field">{{ field.label }}{{ field }}
+            {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+          </label>
+        {% endfor %}
+      </div>
+      <button class="button" type="submit">Update password</button>
+    </form>
+  </div>
+  <div class="settings-account"><strong>Account email</strong><span>{{ user.email }}</span><strong>Member since</strong><span>{{ user.date_joined|date:"F Y" }}</span></div>
+</section>
+{% endblock %}

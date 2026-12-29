@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ lesson.title }} quiz - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-section quiz-page">
+  <a class="back-link" href="{% url 'lesson' lesson.id %}">← Review lesson</a>
+  <div class="page-heading">
+    <div><small>{{ course.title }} · LESSON {{ lesson.order }}</small><h1>5-question lesson check</h1><p>Answer at least 3 correctly to complete this lesson and earn 25 XP.</p></div>
+  </div>
+  {% if attempt %}
+    <section class="panel quiz-result {% if attempt.passed %}passed{% else %}needs-review{% endif %}">
+      <h2>{% if attempt.passed %}Lesson completed!{% else %}Keep practicing{% endif %}</h2>
+      <p>You got <strong>{{ attempt.score }} / {{ attempt.total }}</strong> correct. {% if attempt.passed %}You earned 25 XP if this was your first pass.{% else %}Review the lesson and try again; you need 3 correct answers.{% endif %}</p>
+      {% for question in questions %}
+        <article class="quiz-review">
+          <h3>{{ question.number }}. {{ question.prompt }}</h3>
+          {% for choice in question.choices %}
+            <div class="quiz-choice review-choice {% if choice.correct %}correct-answer{% elif choice.selected %}wrong-answer{% endif %}">
+              <span>{{ choice.id }}.</span>
+              {% if question.is_code %}<pre><code>{{ choice.text }}</code></pre>{% else %}<span>{{ choice.text }}</span>{% endif %}
+              {% if choice.correct %}<strong>Correct answer</strong>{% elif choice.selected %}<strong>Your answer</strong>{% endif %}
+            </div>
+          {% endfor %}
+        </article>
+      {% endfor %}
+      <div class="lesson-actions">
+        {% if attempt.passed and next_lesson %}<a class="button" href="{% url 'lesson' next_lesson.id %}">Continue to next lesson →</a>{% endif %}
+        {% if attempt.passed and not next_lesson %}<a class="button" href="{% url 'course_detail' course.slug %}">Finish course →</a>{% endif %}
+        <a class="button button-outline" href="{% url 'lesson' lesson.id %}">Review lesson</a>
+        <a class="button button-outline" href="{% url 'lesson_quiz' lesson.id %}">Try quiz again</a>
+      </div>
+    </section>
+  {% else %}
+    <form class="quiz-form" method="post">
+      {% csrf_token %}
+      {% for question in questions %}
+        <fieldset class="panel quiz-question">
+          <legend><span>{{ question.number }} / 5</span>{{ question.prompt }}</legend>
+          {% for choice in question.choices %}
+            <label class="quiz-choice">
+              <input type="radio" name="question_{{ question.number }}" value="{{ choice.id }}" required>
+              <span>{{ choice.id }}.</span>
+              {% if question.is_code %}<pre><code>{{ choice.text }}</code></pre>{% else %}<span>{{ choice.text }}</span>{% endif %}
+            </label>
+          {% endfor %}
+        </fieldset>
+      {% endfor %}
+      <button class="button" type="submit">Submit answers</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}
