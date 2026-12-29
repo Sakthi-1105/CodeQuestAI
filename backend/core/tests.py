@@ -375,11 +375,12 @@ class CurriculumTests(TestCase):
         })
         self.assertRedirects(response, '/settings/', fetch_redirect_response=False)
         self.assertEqual(user.profile.theme, 'dark')
+        lesson_id = Course.objects.get(slug='python-beginner').lessons.first().id
         for path in (
             '/dashboard/',
             '/courses/',
-            '/lesson/1/',
-            '/lesson/1/quiz/',
+            f'/lesson/{lesson_id}/',
+            f'/lesson/{lesson_id}/quiz/',
             '/challenges/',
             '/interviews/',
             '/settings/',
