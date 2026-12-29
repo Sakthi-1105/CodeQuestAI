@@ -1,0 +1,2 @@
+# build.sh runs on Linux and breaks with Windows line endings.
+*.sh text eol=lf

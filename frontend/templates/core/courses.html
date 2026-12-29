@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Courses - CodeQuest AI{% endblock %}
+{% block content %}
+<section class="page-section courses-page">
+  <div class="page-heading"><div><small>LEARN TO CODE</small><h1>Programming courses</h1></div><div class="search-box"><span>⌕</span><input id="courseSearch" placeholder="Search courses"></div></div>
+  <div class="level-tabs"><button class="active" data-filter="all">All courses</button><button data-filter="Beginner">Beginner</button><button data-filter="Intermediate">Intermediate</button><button data-filter="Advanced">Advanced</button></div>
+  <div class="course-grid">
+  {% for course in courses %}
+    <article class="course-card" data-level="{{ course.level }}">
+      <div class="course-banner" style="--accent:{{ course.accent }}"><span>{{ course.icon }}</span><small>{{ course.level }}</small></div>
+      <div class="course-card-body"><h2>{{ course.title }}</h2><p>{{ course.description }}</p><div class="course-meta"><span>▱ {{ course.lesson_count }} lessons</span><span>◷ 12h</span></div><a class="button button-full" href="{% url 'course_detail' course.slug %}">View course</a></div>
+    </article>
+  {% empty %}<p>No courses available.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

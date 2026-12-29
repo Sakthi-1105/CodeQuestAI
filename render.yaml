@@ -1,0 +1,30 @@
+# Django serves both the backend and the frontend, so this is one web service.
+services:
+  - type: web
+    name: codequest-ai
+    runtime: python
+    plan: free
+    region: singapore # Create the Neon database in Singapore too.
+    branch: main
+    buildCommand: bash build.sh
+    startCommand: gunicorn --chdir backend codequest.wsgi:application --bind 0.0.0.0:$PORT --threads 4 --timeout 60
+    healthCheckPath: /healthz/
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL # Neon connection string
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: EMAIL_HOST
+        value: smtp-relay.brevo.com
+      - key: EMAIL_PORT
+        value: "2525"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD # Brevo SMTP key, not the API key
+        sync: false
+      - key: DEFAULT_FROM_EMAIL # A sender verified in Brevo
+        sync: false

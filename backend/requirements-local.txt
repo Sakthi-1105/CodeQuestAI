@@ -1,0 +1,3 @@
+# Local development with MySQL (USE_MYSQL=1). Render uses requirements.txt only.
+-r requirements.txt
+mysqlclient>=2.2.7
